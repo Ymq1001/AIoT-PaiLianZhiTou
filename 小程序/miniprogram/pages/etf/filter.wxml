@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="demo-banner" wx:if="{{isDemo}}">
+    <text class="demo-text">演示数据，仅用于功能展示</text>
+  </view>
+  <view class="filter-header">
+    <view class="filter-tabs">
+      <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="setTab" data-tab="all">全部</view>
+      <view class="tab-item {{activeTab === 'wide' ? 'active' : ''}}" bindtap="setTab" data-tab="wide">宽基ETF</view>
+      <view class="tab-item {{activeTab === 'industry' ? 'active' : ''}}" bindtap="setTab" data-tab="industry">行业ETF</view>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <view class="filter-title">筛选条件</view>
+    <view class="filter-group">
+      <text class="filter-label">最小规模（亿元）</text>
+      <view class="filter-input-group">
+        <input class="filter-input" type="number" placeholder="请输入" value="{{filterForm.minScale}}" bindinput="onMinScaleInput" />
+      </view>
+    </view>
+    <view class="filter-group">
+      <text class="filter-label">最高费率（%）</text>
+      <view class="filter-input-group">
+        <input class="filter-input" type="digit" placeholder="请输入" value="{{filterForm.maxFee}}" bindinput="onMaxFeeInput" />
+      </view>
+    </view>
+    <view class="filter-btn" bindtap="applyFilter">
+      <text>应用筛选</text>
+    </view>
+  </view>
+
+  <view class="result-section">
+    <view class="result-header">
+      <text class="result-count">共 {{etfList.length}} 只ETF</text>
+      <view class="sort-btn" bindtap="toggleSort">
+        <text>{{sortBy === 'score' ? '综合评分' : '规模'}}</text>
+        <text class="sort-icon">▼</text>
+      </view>
+    </view>
+    
+    <view class="etf-list">
+      <view class="etf-item" wx:for="{{etfList}}" wx:key="code">
+        <view class="etf-info" bindtap="goToDetail" data-code="{{item.code}}">
+          <text class="etf-code">{{item.code}}</text>
+          <text class="etf-name">{{item.name}}</text>
+        </view>
+        <view class="etf-meta">
+          <text class="tag tag-primary">{{item.type}}</text>
+          <text class="scale">{{item.scale_str}}</text>
+        </view>
+        <view class="etf-score">
+          <text class="score">{{item.score}}</text>
+        </view>
+        <view class="etf-trade" bindtap="goToTrade" data-code="{{item.code}}" data-name="{{item.name}}" data-price="{{item.price}}">
+          <text class="trade-btn">交易</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

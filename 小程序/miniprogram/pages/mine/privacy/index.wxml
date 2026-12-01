@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="doc-card">
+    <text class="doc-title">隐私政策</text>
+    <text class="doc-date">生效日期：2024年1月1日</text>
+
+    <view class="doc-section">
+      <text class="section-title">1. 信息收集</text>
+      <text class="section-text">我们仅在提供服务所必需的范围内收集信息，包括：您主动填写的昵称、邮箱、手机号等资料；您在使用过程中产生的收藏、模拟交易、学习进度等行为数据；您在小程序内的问答记录。我们不会收集与服务无关的个人信息。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">2. 信息使用</text>
+      <text class="section-text">收集的信息仅用于：向您提供ETF行情展示、风险测评、模拟交易、投教内容等核心功能；改进产品体验与服务质量；响应用户反馈。未经您的授权，我们不会将信息用于其他用途。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">3. 信息存储与保护</text>
+      <text class="section-text">您的部分数据存储在本地设备，部分存储在我们的服务器（如收藏、反馈记录）。我们采取合理的技术手段保护信息安全，防止信息泄露、丢失或滥用。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">4. 信息共享</text>
+      <text class="section-text">我们不会向任何第三方出售、出租或交易您的个人信息。仅在法律法规要求或获得您明确授权的情况下，才会依法提供相关信息。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">5. 您的权利</text>
+      <text class="section-text">您可以随时在"我的-资料编辑"中修改个人信息，也可以通过"我的-重置数据"清除本地存储的数据。如需删除服务器端数据，可通过意见反馈联系我们。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">6. 政策更新</text>
+      <text class="section-text">本政策可能适时更新。更新后我们会在小程序内以适当方式提示。继续使用本小程序即表示您同意更新后的政策。</text>
+    </view>
+  </view>
+</view>

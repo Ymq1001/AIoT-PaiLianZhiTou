@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-section">
+      <text class="section-title">基本信息</text>
+      
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">👤</text>
+          <text class="label-text">昵称</text>
+        </view>
+        <input class="form-input" placeholder="请输入昵称" value="{{formData.nickname}}" bindinput="onInput" data-field="nickname" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">📧</text>
+          <text class="label-text">邮箱</text>
+        </view>
+        <input class="form-input" placeholder="请输入邮箱（选填）" value="{{formData.email}}" bindinput="onInput" data-field="email" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">📱</text>
+          <text class="label-text">手机号</text>
+        </view>
+        <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号（选填）" value="{{formData.phone}}" bindinput="onInput" data-field="phone" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">投资信息</text>
+      
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">🎯</text>
+          <text class="label-text">投资目标</text>
+        </view>
+        <view class="select-box" bindtap="showGoalPicker">
+          <text class="select-value">{{formData.investmentGoal || '请选择'}}</text>
+          <text class="select-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">⏰</text>
+          <text class="label-text">投资期限</text>
+        </view>
+        <view class="select-box" bindtap="showTermPicker">
+          <text class="select-value">{{formData.investmentTerm || '请选择'}}</text>
+          <text class="select-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">💰</text>
+          <text class="label-text">可投资金</text>
+        </view>
+        <view class="select-box" bindtap="showFundsPicker">
+          <text class="select-value">{{formData.availableFunds || '请选择'}}</text>
+          <text class="select-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">📚</text>
+          <text class="label-text">投资经验</text>
+        </view>
+        <view class="select-box" bindtap="showExperiencePicker">
+          <text class="select-value">{{formData.experience || '请选择'}}</text>
+          <text class="select-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitForm">
+    <text class="btn-text">保存修改</text>
+  </view>
+</view>

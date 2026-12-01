@@ -1,0 +1,131 @@
+<view class="container">
+  <view class="balance-card">
+    <view class="balance-decoration"></view>
+    <view class="balance-header">
+      <view class="balance-title-group">
+        <text class="balance-badge">模</text>
+        <text class="balance-title">模拟账户</text>
+      </view>
+      <view class="balance-refresh" bindtap="loadPortfolio">
+        <text class="refresh-icon">刷新</text>
+      </view>
+    </view>
+    <view class="balance-main">
+      <view class="balance-amount">
+        <text class="amount-symbol">¥</text>
+        <text class="amount-value">{{balance_str}}</text>
+      </view>
+      <view class="balance-change {{profit_class}}">
+        <text class="change-indicator">{{profit >= 0 ? '+' : '-'}}</text>
+        <text class="change-value">¥{{profit_abs_str}}</text>
+        <text class="change-rate">{{profit_rate_str}}</text>
+      </view>
+    </view>
+    <view class="balance-stats">
+      <view class="stat-item" bindtap="goToPortfolio">
+        <view class="stat-circle">
+          <text class="stat-emoji">资</text>
+        </view>
+        <text class="stat-label">总资产</text>
+        <text class="stat-value">¥{{computedTotalAssets_str}}</text>
+        <text class="stat-arrow">→</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="goToPortfolio">
+        <view class="stat-circle">
+          <text class="stat-emoji">持</text>
+        </view>
+        <text class="stat-label">持仓数</text>
+        <text class="stat-value">{{positionCount_str}}</text>
+        <text class="stat-arrow">→</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-circle">
+          <text class="stat-emoji">胜</text>
+        </view>
+        <text class="stat-label">胜率</text>
+        <text class="stat-value">{{winRate_str}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card primary" bindtap="goToTrade">
+      <view class="action-icon-wrapper">
+        <text class="action-icon">买</text>
+      </view>
+      <text class="action-text">买入ETF</text>
+      <text class="action-desc">精选优质宽基</text>
+    </view>
+    <view class="action-card secondary" bindtap="goToPortfolio">
+      <view class="action-icon-wrapper">
+        <text class="action-icon">持</text>
+      </view>
+      <text class="action-text">持仓管理</text>
+      <text class="action-desc">查看当前持仓</text>
+    </view>
+    <view class="action-card warning" bindtap="showRiskTest">
+      <view class="action-icon-wrapper">
+        <text class="action-icon">测</text>
+      </view>
+      <text class="action-text">风险测评</text>
+      <text class="action-desc">评估风险偏好</text>
+    </view>
+    <view class="action-card info" bindtap="showHelp">
+      <view class="action-icon-wrapper">
+        <text class="action-icon">?</text>
+      </view>
+      <text class="action-text">交易规则</text>
+      <text class="action-desc">了解交易细节</text>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-header">
+      <view class="tips-title-group">
+        <text class="tips-icon">💡</text>
+        <text class="tips-title">投资小贴士</text>
+      </view>
+      <view class="tips-next" bindtap="nextTip">
+        <text>换一条</text>
+        <text>→</text>
+      </view>
+    </view>
+    <view class="tips-card">
+      <text class="tips-content">{{currentTip}}</text>
+    </view>
+  </view>
+
+  <view class="history-section">
+    <view class="section-header">
+      <view class="title-group">
+        <text class="section-icon">📝</text>
+        <text class="section-title">交易记录</text>
+      </view>
+      <view class="section-more" bindtap="showAllHistory">
+        <text>查看全部</text>
+        <text>→</text>
+      </view>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{tradeHistory}}" wx:key="id" bindtap="goToTradeDetail" data-code="{{item.code}}" data-name="{{item.name}}">
+        <view class="history-icon {{item.iconClass}}">
+          <text>{{item.iconText}}</text>
+        </view>
+        <view class="history-info">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <view class="history-detail">
+          <text class="history-direction {{item.iconClass}}">{{item.actionText}}</text>
+          <text class="history-amount">{{item.amount}}份</text>
+        </view>
+        <view class="history-arrow">→</view>
+      </view>
+      <view class="empty-history" wx:if="{{tradeHistory.length === 0}}">
+        <text class="empty-text">暂无交易记录</text>
+      </view>
+    </view>
+  </view>
+</view>

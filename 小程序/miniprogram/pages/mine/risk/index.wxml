@@ -1,0 +1,50 @@
+<view class="container">
+  <block wx:if="{{!result}}">
+    <view class="page-header">
+      <text class="page-title">风险测评</text>
+      <text class="page-subtitle">共 8 题，请根据真实情况作答</text>
+    </view>
+
+    <view class="question-list">
+      <view class="question-card" wx:for="{{questions}}" wx:key="id">
+        <text class="question-title">{{index + 1}}. {{item.title}}</text>
+        <view class="option-list">
+          <view
+            class="option-item {{answers[item.id] === optionIndex ? 'selected' : ''}}"
+            wx:for="{{item.options}}"
+            wx:for-item="option"
+            wx:for-index="optionIndex"
+            wx:key="text"
+            bindtap="selectOption"
+            data-question-id="{{item.id}}"
+            data-option-index="{{optionIndex}}"
+          >
+            {{option.text}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="submit-btn" bindtap="submitAssessment">
+      <text class="btn-text">提交测评</text>
+    </view>
+  </block>
+
+  <view class="result-card" wx:else>
+    <view class="result-icon">{{result.level === 1 ? '🛡️' : (result.level === 2 ? '⚖️' : (result.level === 3 ? '📈' : '🚀'))}}</view>
+    <text class="result-title">您的风险等级</text>
+    <text class="result-level">{{result.meta.label}}</text>
+    <text class="result-score">测评得分：{{result.score}} / 32</text>
+    <text class="result-desc">{{result.meta.desc}}</text>
+    <text class="result-note" wx:if="{{result.synced === false}}">（结果未同步到服务器，联网后可在个人中心重新测评）</text>
+
+    <view class="result-actions">
+      <view class="retake-btn" bindtap="retake">
+        <text>重新测评</text>
+      </view>
+      <view class="back-btn" bindtap="goBack">
+        <text>返回</text>
+      </view>
+    </view>
+  </view>
+</view>

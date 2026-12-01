@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-label">买入总额</text>
+      <text class="summary-value">¥{{summary.totalBuyStr}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">卖出总额</text>
+      <text class="summary-value">¥{{summary.totalSellStr}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">已实现盈亏</text>
+      <text class="summary-value {{summary.profitClass}}">{{summary.totalProfitStr}}</text>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="filter-tab {{filterType === 'all' ? 'active' : ''}}" bindtap="setFilter" data-type="all">全部</view>
+      <view class="filter-tab {{filterType === 'buy' ? 'active' : ''}}" bindtap="setFilter" data-type="buy">买入</view>
+      <view class="filter-tab {{filterType === 'sell' ? 'active' : ''}}" bindtap="setFilter" data-type="sell">卖出</view>
+    </view>
+  </view>
+
+  <view class="history-section">
+    <view class="history-count">
+      共 {{filteredHistory.length}} 条记录
+    </view>
+    
+    <view class="history-list">
+      <view class="history-item" wx:for="{{filteredHistory}}" wx:key="id" bindtap="goToDetail" data-code="{{item.code}}" data-name="{{item.name}}">
+        <view class="history-icon {{item.iconClass}}">
+          <text>{{item.iconText}}</text>
+        </view>
+        <view class="history-info">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <view class="history-action">
+          <text class="action-tag {{item.iconClass}}">{{item.actionText}}</text>
+          <text class="history-amount">{{item.amount}}份</text>
+        </view>
+        <view class="history-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{filteredHistory.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无交易记录</text>
+      <text class="empty-hint">开始您的第一笔交易吧</text>
+    </view>
+  </view>
+</view>

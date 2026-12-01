@@ -1,0 +1,210 @@
+.summary-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10rpx;
+}
+
+.summary-value {
+  display: block;
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.summary-value.profit {
+  color: #4ade80;
+}
+
+.summary-value.loss {
+  color: #f87171;
+}
+
+.summary-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 20rpx;
+}
+
+.filter-section {
+  padding: 20rpx;
+  background: #ffffff;
+}
+
+.filter-tabs {
+  display: flex;
+  background: #f5f5f5;
+  border-radius: 10rpx;
+  padding: 6rpx;
+}
+
+.filter-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 6rpx;
+  transition: all 0.3s;
+}
+
+.filter-tab.active {
+  background: #667eea;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.history-section {
+  padding: 20rpx;
+}
+
+.history-count {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.history-item:active {
+  background: #f8fafc;
+  transform: scale(0.99);
+}
+
+.history-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.history-icon.buy {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.history-icon.sell {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.history-icon text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.history-icon.buy text {
+  color: #10b981;
+}
+
+.history-icon.sell text {
+  color: #ef4444;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.history-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 16rpx;
+}
+
+.action-tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+.action-tag.buy {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.action-tag.sell {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.history-amount {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.history-arrow {
+  font-size: 32rpx;
+  color: #cbd5e1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+}

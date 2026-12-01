@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="user-card" bindtap="goToProfile">
+    <view class="user-avatar">
+      <text class="avatar-icon">{{userInfo.avatar}}</text>
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickname}}</text>
+      <view class="user-level">
+        <text class="level-icon">⭐</text>
+        <text class="level-text">{{userInfo.level}}</text>
+      </view>
+    </view>
+    <view class="user-action">
+      <text class="action-icon">›</text>
+    </view>
+  </view>
+
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-value">{{favoriteCount}}</text>
+      <text class="stats-label">收藏</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-value">{{tradeCount}}</text>
+      <text class="stats-label">交易</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-value">{{learnCount}}</text>
+      <text class="stats-label">学习</text>
+    </view>
+  </view>
+
+  <view class="history-card">
+    <view class="card-header" bindtap="toggleHistory">
+      <view class="card-icon-wrapper">
+        <text class="card-icon">📋</text>
+        <text class="card-title">交易记录</text>
+      </view>
+      <view class="card-action-row">
+        <view class="card-action" catchtap="goToHistory">
+          <text class="action-text">查看全部</text>
+          <text class="action-arrow">›</text>
+        </view>
+        <view class="expand-toggle">
+          <text class="expand-icon">{{isHistoryExpanded ? '▼' : '▲'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="history-list" wx:if="{{isHistoryExpanded}}">
+      <view class="history-item" wx:for="{{tradeHistory}}" wx:key="id" bindtap="goToTradeDetail" data-code="{{item.code}}" data-name="{{item.name}}">
+        <view class="history-icon {{item.iconClass}}">
+          <text class="icon-text">{{item.iconText}}</text>
+        </view>
+        <view class="history-info">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <view class="history-action">
+          <text class="action-tag {{item.iconClass}}">{{item.actionText}}</text>
+          <text class="history-amount">{{item.amount}}份</text>
+        </view>
+        <view class="history-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu-item" bindtap="goToSimulation">
+      <text class="menu-icon">💰</text>
+      <text class="menu-text">模拟交易</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToFavorites">
+      <text class="menu-icon">⭐</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToLearning">
+      <text class="menu-icon">📚</text>
+      <text class="menu-text">学习记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="showRiskTest">
+      <text class="menu-icon">🎯</text>
+      <text class="menu-text">风险测评</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToQA">
+      <text class="menu-icon">💬</text>
+      <text class="menu-text">投资问答</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <text class="menu-icon">📝</text>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="about-card">
+    <view class="about-item" bindtap="showAbout">
+      <text class="about-icon">ℹ️</text>
+      <text class="about-text">关于我们</text>
+    </view>
+    <view class="about-item" bindtap="showPrivacy">
+      <text class="about-icon">🔒</text>
+      <text class="about-text">隐私政策</text>
+    </view>
+    <view class="about-item" bindtap="showAgreement">
+      <text class="about-icon">📄</text>
+      <text class="about-text">用户协议</text>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text class="disclaimer-text">⚠️ 投资有风险，入市需谨慎。本平台仅供学习参考，不构成投资建议。</text>
+  </view>
+</view>

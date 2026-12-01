@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="banner">
+    <view class="banner-content">
+      <text class="banner-title">投资教育</text>
+      <text class="banner-subtitle">学习ETF知识，提升投资能力</text>
+    </view>
+  </view>
+
+  <view class="category-tabs">
+    <view class="category-item {{activeCategory === 'all' ? 'active' : ''}}" bindtap="setCategory" data-category="all">全部</view>
+    <view class="category-item {{activeCategory === 'basic' ? 'active' : ''}}" bindtap="setCategory" data-category="basic">基础知识</view>
+    <view class="category-item {{activeCategory === 'strategy' ? 'active' : ''}}" bindtap="setCategory" data-category="strategy">投资策略</view>
+    <view class="category-item {{activeCategory === 'risk' ? 'active' : ''}}" bindtap="setCategory" data-category="risk">风险教育</view>
+  </view>
+
+  <view class="qa-section">
+    <view class="qa-card" bindtap="goToQA">
+      <view class="qa-icon">💬</view>
+      <view class="qa-content">
+        <text class="qa-title">有疑问？来问AI</text>
+        <text class="qa-subtitle">专业投资知识问答</text>
+      </view>
+      <view class="qa-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中…</text>
+  </view>
+
+  <view class="fallback-banner" wx:if="{{!isLoading && fromFallback}}">
+    <text>当前为本地缓存内容，联网后自动更新</text>
+  </view>
+
+  <view class="education-list">
+    <view class="education-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="card-icon" data-category="{{item.category}}">{{item.icon}}</view>
+      <view class="card-content">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-meta">
+          <text class="card-category" data-type="{{item.category}}">{{item.category}}</text>
+          <text class="card-difficulty" data-level="{{item.difficulty}}">{{item.difficulty}}</text>
+        </view>
+      </view>
+      <view class="card-arrow">›</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-title">意见反馈</view>
+    <view class="form-desc">您的每一条意见都会被认真记录和处理</view>
+
+    <view class="type-group">
+      <view class="type-item {{feedbackType === 'feedback' ? 'active' : ''}}" bindtap="setType" data-type="feedback">问题反馈</view>
+      <view class="type-item {{feedbackType === 'suggestion' ? 'active' : ''}}" bindtap="setType" data-type="suggestion">功能建议</view>
+      <view class="type-item {{feedbackType === 'question' ? 'active' : ''}}" bindtap="setType" data-type="question">使用疑问</view>
+    </view>
+
+    <view class="textarea-group">
+      <textarea
+        class="feedback-textarea"
+        placeholder="请描述您遇到的问题或建议（不超过2000字）"
+        maxlength="2000"
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+      <text class="textarea-count">{{content.length}}/2000</text>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitFeedback">
+    <text class="btn-text">提交反馈</text>
+  </view>
+</view>

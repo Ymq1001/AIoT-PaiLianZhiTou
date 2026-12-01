@@ -1,0 +1,390 @@
+.user-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24rpx;
+  padding: 36rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(102, 126, 234, 0.35);
+}
+
+.user-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200rpx;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+  background-size: 120rpx;
+}
+
+.user-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-icon {
+  font-size: 52rpx;
+}
+
+.user-info {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.user-level {
+  display: flex;
+  align-items: center;
+}
+
+.level-icon {
+  font-size: 26rpx;
+  margin-right: 10rpx;
+}
+
+.level-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.user-action {
+  color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 1;
+}
+
+.action-icon {
+  font-size: 44rpx;
+}
+
+.stats-card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 36rpx 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 44rpx;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 10rpx;
+  font-weight: 500;
+}
+
+.stats-divider {
+  width: 1rpx;
+  background: #e2e8f0;
+  margin: 0 16rpx;
+}
+
+.history-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 8rpx 0;
+}
+
+.card-icon-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.card-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+.card-action-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.card-action {
+  display: flex;
+  align-items: center;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #6366f1;
+  margin-right: 6rpx;
+}
+
+.action-arrow {
+  font-size: 28rpx;
+  color: #6366f1;
+}
+
+.expand-toggle {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.expand-toggle:active {
+  background: #e2e8f0;
+}
+
+.expand-icon {
+  font-size: 20rpx;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.history-item:active {
+  background: #f1f5f9;
+  transform: scale(0.99);
+}
+
+.history-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.history-icon.buy {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.history-icon.sell {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.icon-text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.history-icon.buy .icon-text {
+  color: #10b981;
+}
+
+.history-icon.sell .icon-text {
+  color: #ef4444;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.history-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 16rpx;
+}
+
+.action-tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+.action-tag.buy {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.action-tag.sell {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.history-amount {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.history-arrow {
+  font-size: 32rpx;
+  color: #cbd5e1;
+}
+
+.menu-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 28rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+.menu-item:active {
+  background: #f8fafc;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #cbd5e1;
+}
+
+.about-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+
+.about-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+}
+
+.about-icon {
+  font-size: 30rpx;
+  margin-right: 18rpx;
+}
+
+.about-text {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.disclaimer {
+  padding: 28rpx;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 20rpx;
+  margin-bottom: 120rpx;
+  border-left: 6rpx solid #f59e0b;
+}
+
+.disclaimer-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #d97706;
+  margin-bottom: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.disclaimer-title::before {
+  content: '⚠️';
+  margin-right: 10rpx;
+}
+
+.disclaimer-text {
+  font-size: 26rpx;
+  color: #92400e;
+  line-height: 1.7;
+}

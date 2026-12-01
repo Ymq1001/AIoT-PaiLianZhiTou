@@ -1,0 +1,44 @@
+.container {
+  padding: 24rpx;
+}
+
+.doc-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 40rpx 32rpx;
+}
+
+.doc-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333333;
+  text-align: center;
+}
+
+.doc-date {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  text-align: center;
+  margin: 12rpx 0 40rpx;
+}
+
+.doc-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.section-text {
+  display: block;
+  font-size: 26rpx;
+  color: #555555;
+  line-height: 1.7;
+}

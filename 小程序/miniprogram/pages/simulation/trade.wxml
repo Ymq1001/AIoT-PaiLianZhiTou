@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="etf-card" wx:if="{{etfInfo}}">
+    <view class="etf-header">
+      <view class="etf-info">
+        <text class="etf-code">{{etfInfo.etf_code}}</text>
+        <text class="etf-name">{{etfInfo.etf_name}}</text>
+      </view>
+      <text class="tag tag-primary">{{etfInfo.index_type}}</text>
+    </view>
+    <view class="price-section">
+      <text class="price-label">当前净值</text>
+      <text class="price-value">¥{{currentPriceFixed}}</text>
+      <text class="price-ref-tag" wx:if="{{priceSource !== 'realtime'}}">参考价</text>
+    </view>
+  </view>
+
+  <view class="loading-skeleton" wx:if="{{isLoading && !etfInfo}}">
+    <text class="loading-text">行情加载中…</text>
+  </view>
+
+  <view class="order-card" wx:if="{{etfInfo}}">
+    <view class="order-header">
+      <view class="order-type {{orderType === 'buy' ? 'active' : ''}}" bindtap="setOrderType" data-type="buy">买入</view>
+      <view class="order-type {{orderType === 'sell' ? 'active' : ''}}" bindtap="setOrderType" data-type="sell">卖出</view>
+    </view>
+
+    <view class="order-form">
+      <view class="form-item">
+        <text class="form-label">交易数量（份）</text>
+        <view class="quantity-input-group">
+          <view class="quantity-btn" bindtap="decreaseQuantity">-</view>
+          <input class="quantity-input" type="number" value="{{quantityInput}}" bindinput="onQuantityInput" bindblur="onQuantityBlur" />
+          <view class="quantity-btn" bindtap="increaseQuantity">+</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">预估金额</text>
+        <text class="form-value">¥{{estimatedAmountFixed}}</text>
+      </view>
+
+      <view class="quick-amounts">
+        <text class="quick-btn" bindtap="setQuantity" data-quantity="100">100份</text>
+        <text class="quick-btn" bindtap="setQuantity" data-quantity="500">500份</text>
+        <text class="quick-btn" bindtap="setQuantity" data-quantity="1000">1000份</text>
+        <text class="quick-btn" bindtap="setQuantity" data-quantity="all">全部</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="balance-info" wx:if="{{etfInfo}}">
+    <view class="balance-item">
+      <text class="balance-label">可用余额</text>
+      <text class="balance-value">¥{{availableBalanceStr}}</text>
+    </view>
+    <view class="balance-item">
+      <text class="balance-label" wx:if="{{orderType === 'buy'}}">可买数量</text>
+      <text class="balance-label" wx:else>持仓数量</text>
+      <text class="balance-value" wx:if="{{orderType === 'buy'}}">{{maxBuyQuantity}}份</text>
+      <text class="balance-value" wx:else>{{maxSellQuantity}}份</text>
+    </view>
+  </view>
+
+  <view class="action-bar" wx:if="{{etfInfo}}">
+    <view class="action-btn primary" bindtap="submitOrder">
+      <text>{{orderType === 'buy' ? '确认买入' : '确认卖出'}}</text>
+    </view>
+  </view>
+</view>

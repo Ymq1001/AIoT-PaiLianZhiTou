@@ -1,0 +1,59 @@
+#!/bin/bash
+# 派联智投 · 树莓派端侧启动命令模板
+# 用法：把 <> 占位替换为你的实际值后执行；本文件不含任何真实密钥。
+cd "$(dirname "$0")/../端侧" || exit 1
+
+export EDGE_BACKEND_BASE_URL=http://<后端地址>:5000/api
+export EDGE_OPENID=local_user
+export EDGE_CURRENT_ETF_CODE=510300
+export EDGE_DEVICE_ID=raspberry_pi_01
+export EDGE_VOICE_INPUT_MODE=local_asr
+export EDGE_ASR_MODEL_PATH=<Vosk 模型目录，见 02_模型/模型获取说明.md>
+export EDGE_QA_MODE=auto
+export EDGE_OLLAMA_MODEL=deepseek-r1:1.5b
+# 思考链 250+ tokens + 答案，512 上限最坏约 3.5 分钟 → 超时给 300 s
+export EDGE_OLLAMA_TIMEOUT=300
+# 生成上限与温度（可选，代码默认 num_predict=512、temperature=0.3；1.5B 模型高温易退化）
+# export EDGE_OLLAMA_NUM_PREDICT=512
+# export EDGE_OLLAMA_TEMPERATURE=0.3
+
+# 手势参数（与实测调优值一致，详见《作品介绍文档》2.2 测试条件）
+export EDGE_GESTURE_ENABLED=1
+export EDGE_GESTURE_MODEL_PATH=<gesture_recognizer.task 路径，见 02_模型/模型获取说明.md>
+export EDGE_GESTURE_STABLE_FRAMES=4
+export EDGE_GESTURE_HISTORY_FRAMES=5
+export EDGE_GESTURE_CONFIRM_FRAMES=1
+export EDGE_GESTURE_FIST_CONFIRM_FRAMES=1
+export EDGE_GESTURE_FIST_SCORE_THRESHOLD=0.60
+export EDGE_GESTURE_FIST_MAX_PINCH_RATIO=0.95
+export EDGE_GESTURE_FIST_MAX_SWIPE_CONFLICT=0.35
+export EDGE_GESTURE_FIST_MIN_PALM_WIDTH=0.06
+export EDGE_GESTURE_FIST_MAX_OPEN_FINGERS=1
+export EDGE_GESTURE_FIST_MIN_FOLDED_FINGERS=3
+export EDGE_GESTURE_TRIGGER_COOLDOWN_MS=1200
+export EDGE_GESTURE_SWIPE_THRESHOLD=0.22
+export EDGE_GESTURE_SWIPE_DIRECTION_RATIO=0.45
+export EDGE_GESTURE_PINCH_MAX_SWIPE_CONFLICT=0.08
+export EDGE_GESTURE_PINCH_THRESHOLD=0.45
+export EDGE_GESTURE_MIN_PALM_WIDTH=0.07
+export EDGE_GESTURE_PINCH_CLOSE_RATIO=0.95
+export EDGE_GESTURE_PINCH_OPEN_RATIO=2.80
+export EDGE_GESTURE_FINGER_EXTENDED_RATIO=1.35
+export EDGE_GESTURE_FINGER_FOLDED_RATIO=1.28
+export EDGE_GESTURE_OPEN_HAND_MIN_FINGERS=2
+export EDGE_GESTURE_PINCH_MIN_OPEN_FINGERS=1
+
+# OneNET 设备侧 MQTT（密钥请填自己的，绝不提交）
+export EDGE_MQTT_ENABLED=1
+export EDGE_MQTT_HOST=studio-mqtt.heclouds.com
+export EDGE_MQTT_PORT=1883
+export EDGE_MQTT_TLS=0
+export EDGE_MQTT_PRODUCT_ID=<你的 OneNET 产品 ID>
+export EDGE_MQTT_ACCESS_KEY=<你的 OneNET 设备密钥>
+export EDGE_MQTT_DEVICE_NAME=raspberrypi_5
+
+# HTTP 指令队列 + 心跳
+export EDGE_COMMAND_POLL_ENABLED=1
+export EDGE_HTTP_HEARTBEAT_ENABLED=1
+
+python -m edge_terminal.app

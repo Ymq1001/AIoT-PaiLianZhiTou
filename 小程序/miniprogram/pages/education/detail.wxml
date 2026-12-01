@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中…</text>
+  </view>
+
+  <view class="error-state" wx:if="{{!isLoading && !detail}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{loadError || '内容不存在'}}</text>
+  </view>
+
+  <view class="header" wx:if="{{detail}}">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="category-tag">{{detail.category}}</text>
+      <text class="title">{{detail.title}}</text>
+    </view>
+  </view>
+
+  <view class="content-card" wx:if="{{detail}}">
+    <view class="content-section">
+      <text class="content-text">{{detail.content}}</text>
+    </view>
+
+    <view class="key-points" wx:if="{{detail.key_points && detail.key_points.length}}">
+      <text class="points-title">重点内容</text>
+      <view class="points-list">
+        <view class="point-item" wx:for="{{detail.key_points}}" wx:key="*this">
+          <text class="point-icon">✓</text>
+          <text class="point-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice-card" wx:if="{{detail}}">
+    <text class="notice-icon">⚠️</text>
+    <text class="notice-text">投资有风险，入市需谨慎。本内容仅供学习参考，不构成投资建议。</text>
+  </view>
+</view>

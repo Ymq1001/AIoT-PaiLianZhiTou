@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-status-bar"></view>
+    <view class="navbar-content">
+      <view class="navbar-back" bindtap="goBack">
+        <text class="back-icon">←</text>
+      </view>
+      <text class="navbar-title">ETF智能投顾</text>
+      <view class="navbar-right"></view>
+    </view>
+  </view>
+  
+  <view class="chat-container">
+    <view class="chat-list">
+      <view wx:for="{{messages}}" wx:key="id">
+        <!-- AI消息：图标在左，气泡在右 -->
+        <view class="chat-item ai" wx:if="{{item.type === 'ai'}}">
+          <view class="chat-avatar">🤖</view>
+          <view class="chat-bubble">
+            <text class="chat-content">{{item.content}}</text>
+            <text class="chat-note" wx:if="{{item.note}}">{{item.note}}</text>
+            <!-- AI回答的重新生成按钮（仅最后一条AI消息可重新生成） -->
+            <view
+              wx:if="{{index === messages.length - 1 && item.type === 'ai' && index > 0}}"
+              class="regenerate-btn"
+              bindtap="regenerateAnswer"
+              data-id="{{item.id}}"
+            >
+              <text class="regenerate-icon">🔁</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 用户消息：气泡在左，图标在右 -->
+        <view class="chat-item user" wx:else>
+          <view class="chat-bubble user-bubble">
+            <text class="chat-content">{{item.content}}</text>
+            <text class="chat-note" wx:if="{{item.note}}">{{item.note}}</text>
+          </view>
+          <view class="chat-avatar">👤</view>
+        </view>
+      </view>
+      
+      <!-- 加载状态 -->
+      <view class="chat-item ai" wx:if="{{isLoading}}">
+        <view class="chat-avatar">🤖</view>
+        <view class="chat-bubble loading">
+          <view class="loading-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作区域（热门问题+输入框）-->
+  <view class="bottom-bar">
+    <!-- 热门问题 -->
+    <view class="suggestions">
+      <view class="suggestions-header">
+        <text class="suggestions-title">🔥 热门问题</text>
+        <view class="clear-btn" bindtap="clearChatHistory">
+          <text class="clear-icon">🗑️</text>
+          <text class="clear-text">清空记录</text>
+        </view>
+      </view>
+      <view class="suggestions-grid">
+        <view class="suggestion-card" wx:for="{{suggestions}}" wx:key="*this" bindtap="sendSuggestion" data-question="{{item}}">
+          <text class="suggestion-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 输入框 -->
+    <view class="input-row">
+      <input
+        class="input-box"
+        placeholder="{{isLoading ? '正在回答中...' : '请输入您的问题...'}}"
+        placeholder-class="input-placeholder"
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        confirm-type="send"
+        disabled="{{isLoading}}"
+      />
+      <view class="send-btn {{isLoading ? 'disabled' : ''}}" bindtap="sendMessage">
+        <text class="send-icon">➤</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="doc-card">
+    <text class="doc-title">用户服务协议</text>
+    <text class="doc-date">生效日期：2024年1月1日</text>
+
+    <view class="doc-section">
+      <text class="section-title">1. 协议范围</text>
+      <text class="section-text">本协议是您与本小程序运营方之间关于使用本小程序服务的法律协议。使用本小程序即表示您已阅读并同意本协议全部条款。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">2. 服务内容</text>
+      <text class="section-text">本小程序提供ETF行情展示、风险测评、AI问答、模拟交易、投资者教育等信息服务。行情数据可能来源于第三方接口，可能存在延迟或误差，请以交易所官方数据为准。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">3. 免责声明</text>
+      <text class="section-text">本小程序所有内容仅供学习参考，不构成任何投资建议。市场有风险，投资需谨慎。因使用本小程序内容造成的任何直接或间接损失，本平台不承担相应责任。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">4. 模拟交易说明</text>
+      <text class="section-text">模拟交易功能使用虚拟资金，不产生真实盈亏。模拟交易的结果不代表真实市场表现，也不构成对真实投资的任何承诺或暗示。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">5. 用户行为规范</text>
+      <text class="section-text">您承诺不利用本小程序从事任何违法违规活动，不干扰本小程序的正常运行，不以任何方式攻击或破坏系统安全。违反上述规范时，我们有权限制或终止您的使用。</text>
+    </view>
+
+    <view class="doc-section">
+      <text class="section-title">6. 协议变更</text>
+      <text class="section-text">我们可能适时修订本协议。修订后的协议一经公布即生效。如您不同意修订内容，请停止使用本小程序。</text>
+    </view>
+  </view>
+</view>

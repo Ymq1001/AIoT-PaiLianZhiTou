@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-label">总资产</text>
+      <text class="summary-value">¥{{portfolio.total_assets_str}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">总收益</text>
+      <text class="summary-value {{portfolio.profit >= 0 ? 'profit' : 'loss'}}">{{portfolio.profit_str}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">收益率</text>
+      <text class="summary-value {{portfolio.profit_rate >= 0 ? 'profit' : 'loss'}}">{{portfolio.profit_rate_str}}</text>
+    </view>
+  </view>
+
+  <view class="position-section">
+    <view class="section-header">
+      <text class="section-title">我的持仓</text>
+      <text class="section-count">共 {{portfolio.positions.length}} 只</text>
+    </view>
+    <view class="position-list">
+      <view class="position-item" wx:for="{{portfolio.positions}}" wx:key="etf_code">
+        <view class="position-info" bindtap="goToDetail" data-code="{{item.etf_code}}">
+          <text class="position-name">{{item.etf_name}}</text>
+          <text class="position-code">{{item.etf_code}}</text>
+        </view>
+        <view class="position-detail">
+          <view class="position-meta">
+            <text class="position-quantity">{{item.quantity}}份</text>
+            <text class="position-price">成本 {{item.cost_price_str}}</text>
+            <text class="simulated-badge" wx:if="{{item.is_simulated}}">{{item.price_source_text}}</text>
+          </view>
+          <view class="position-profit">
+            <text class="profit-value {{item.profit >= 0 ? 'profit' : 'loss'}}">{{item.profit_str}}</text>
+          </view>
+        </view>
+        <view class="position-action">
+          <text class="action-btn sell" bindtap="sellETF" data-code="{{item.etf_code}}" data-name="{{item.etf_name}}">卖出</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{portfolio.positions.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无持仓</text>
+      <text class="empty-hint">去挑选心仪的ETF吧</text>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="buy-btn" bindtap="goToTrade">
+      <view class="btn-glow"></view>
+      <view class="btn-content">
+        <text class="btn-icon">+</text>
+        <text class="btn-text">继续买入</text>
+      </view>
+    </view>
+  </view>
+</view>

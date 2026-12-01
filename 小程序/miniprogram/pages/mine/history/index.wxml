@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">交易记录</text>
+    <text class="page-subtitle">共 {{tradeHistory.length}} 条记录</text>
+  </view>
+
+  <view class="filter-tabs">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="setTab" data-tab="all">全部</view>
+    <view class="tab-item {{activeTab === 'buy' ? 'active' : ''}}" bindtap="setTab" data-tab="buy">买入</view>
+    <view class="tab-item {{activeTab === 'sell' ? 'active' : ''}}" bindtap="setTab" data-tab="sell">卖出</view>
+  </view>
+
+  <view class="history-list" wx:if="{{filteredList.length > 0}}">
+    <view class="history-card" wx:for="{{filteredList}}" wx:key="id">
+      <view class="card-header">
+        <view class="trade-type {{item.direction}}">
+          <text class="type-icon">{{item.direction === 'buy' ? '入' : '出'}}</text>
+          <text class="type-text">{{item.direction === 'buy' ? '买入' : '卖出'}}</text>
+        </view>
+        <text class="trade-time">{{item.time}}</text>
+      </view>
+      <view class="card-body">
+        <view class="etf-info">
+          <text class="etf-name">{{item.name}}</text>
+          <text class="etf-code">{{item.code}}</text>
+        </view>
+        <view class="trade-detail">
+          <text class="detail-label">数量</text>
+          <text class="detail-value">{{item.quantity}}份</text>
+        </view>
+        <view class="trade-detail">
+          <text class="detail-label">成交价</text>
+          <text class="detail-value">¥{{item.priceStr}}</text>
+        </view>
+        <view class="trade-detail">
+          <text class="detail-label">成交金额</text>
+          <text class="detail-value">¥{{item.amountStr}}</text>
+        </view>
+      </view>
+      <view class="card-footer">
+        <text class="profit {{item.profitClass}}">{{item.profitStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📊</view>
+    <text class="empty-title">暂无交易记录</text>
+    <text class="empty-desc">去模拟交易体验一下吧</text>
+    <view class="empty-btn" bindtap="goToTrade">去交易</view>
+  </view>
+</view>

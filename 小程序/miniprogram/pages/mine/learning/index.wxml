@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">学习记录</text>
+    <text class="page-subtitle">已学习 {{completedCount}}/{{totalCount}} 个课程</text>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-value">{{totalTime}}</text>
+      <text class="stat-label">学习时长</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{completedCount}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{levelName}}</text>
+      <text class="stat-label">学习等级</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="title">课程进度</text>
+  </view>
+
+  <view class="learning-list" wx:if="{{learningList.length > 0}}">
+    <view class="learning-card" wx:for="{{learningList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="card-icon" data-category="{{item.category}}">{{item.icon}}</view>
+      <view class="card-content">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-meta">
+          <text class="card-category">{{item.category}}</text>
+          <text class="card-time">{{item.time}}</text>
+        </view>
+        <view class="progress-mini">
+          <view class="progress-track">
+            <view class="progress-fill" style="width: {{item.progress}}%"></view>
+          </view>
+          <text class="progress-text">{{item.progress}}%</text>
+        </view>
+      </view>
+      <view class="card-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📖</view>
+    <text class="empty-title">暂无学习记录</text>
+    <text class="empty-desc">去学习更多投资知识吧</text>
+    <view class="empty-btn" bindtap="goToEducation">去学习</view>
+  </view>
+</view>

@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">我的收藏</text>
+    <text class="page-subtitle">共 {{favoriteList.length}} 个收藏</text>
+  </view>
+
+  <view class="favorite-list" wx:if="{{favoriteList.length > 0}}">
+    <view class="favorite-card" wx:for="{{favoriteList}}" wx:key="code" bindtap="goToDetail" data-code="{{item.code}}" data-name="{{item.name}}">
+      <view class="card-left">
+        <view class="favorite-icon">★</view>
+        <view class="etf-info">
+          <text class="etf-code">{{item.code}}</text>
+          <text class="etf-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <text class="etf-price">¥{{item.priceText}}</text>
+        <text class="etf-change {{item.changeRate > 0 ? 'up' : (item.changeRate < 0 ? 'down' : '')}}">
+          {{item.changeRate != null ? (item.changeRate > 0 ? '+' : '') + item.changeRateText + '%' : '--'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">☆</view>
+    <text class="empty-title">暂无收藏</text>
+    <text class="empty-desc">去发现更多优质ETF吧</text>
+    <view class="empty-btn" bindtap="goToDiscover">去发现</view>
+
+    <view class="recommend-section" wx:if="{{recommendList.length > 0}}">
+      <view class="recommend-header">
+        <text class="recommend-title">为你推荐</text>
+      </view>
+      <view class="recommend-list">
+        <view
+          class="recommend-item"
+          wx:for="{{recommendList}}"
+          wx:key="code"
+          bindtap="goToDetail"
+          data-code="{{item.code}}"
+          data-name="{{item.name}}"
+        >
+          <view class="recommend-info">
+            <text class="recommend-name">{{item.name}}</text>
+            <text class="recommend-code">{{item.code}} · {{item.type}}</text>
+          </view>
+          <view class="recommend-price">
+            <text class="recommend-price-text">¥{{item.priceText}}</text>
+            <text class="recommend-change {{item.changeRate >= 0 ? 'up' : 'down'}}">{{item.changeRate >= 0 ? '+' : ''}}{{item.changeRate}}%</text>
+          </view>
+          <text class="recommend-star">☆</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

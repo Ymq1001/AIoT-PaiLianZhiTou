@@ -1,0 +1,405 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 60rpx;
+}
+
+.profile-header {
+  position: relative;
+  padding-bottom: 40rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  border-radius: 0 0 60rpx 60rpx;
+}
+
+.user-card {
+  position: relative;
+  z-index: 10;
+  margin: 0 30rpx;
+  background: #ffffff;
+  border-radius: 30rpx;
+  padding: 60rpx 30rpx 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(99, 102, 241, 0.3);
+  text-align: center;
+}
+
+.avatar-section {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 24rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 8rpx solid #ffffff;
+  box-shadow: 0 8rpx 32rpx rgba(99, 102, 241, 0.4);
+}
+
+.avatar-text {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.level-badge {
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  padding: 8rpx 20rpx;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  box-shadow: 0 4rpx 16rpx rgba(251, 191, 36, 0.4);
+}
+
+.level-icon {
+  font-size: 24rpx;
+  margin-right: 6rpx;
+}
+
+.level-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nickname {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.member-since {
+  font-size: 24rpx;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 50rpx;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.risk-badge[data-risk="保守型"] {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.risk-badge[data-risk="保守型"] .risk-text {
+  color: #3b82f6;
+}
+
+.risk-badge[data-risk="稳健型"] {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.risk-badge[data-risk="稳健型"] .risk-text {
+  color: #10b981;
+}
+
+.risk-badge[data-risk="积极型"] {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.risk-badge[data-risk="积极型"] .risk-text {
+  color: #f59e0b;
+}
+
+.risk-badge[data-risk="激进型"] {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.risk-badge[data-risk="激进型"] .risk-text {
+  color: #ef4444;
+}
+
+.risk-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.risk-text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.stats-card {
+  margin: 30rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.stats-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 28rpx;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 8rpx;
+  border-radius: 16rpx;
+  transition: all 0.25s ease;
+}
+
+.stat-item:active {
+  background: #f8fafc;
+  transform: scale(0.98);
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #6366f1;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-bottom: 8rpx;
+}
+
+.stat-arrow {
+  font-size: 22rpx;
+  color: #94a3b8;
+  opacity: 0.6;
+}
+
+.info-card, .risk-card {
+  margin: 30rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 28rpx;
+}
+
+.info-list {
+  padding-left: 10rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+.risk-info {
+  padding-left: 10rpx;
+}
+
+.risk-description {
+  margin-bottom: 30rpx;
+}
+
+.description-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.description-text {
+  font-size: 26rpx;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.risk-bar {
+  padding: 20rpx 0;
+}
+
+.bar-track {
+  position: relative;
+  height: 16rpx;
+  background: #e2e8f0;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.risk-marker {
+  position: absolute;
+  top: 50%;
+  width: 28rpx;
+  height: 28rpx;
+  background: #ffffff;
+  border: 4rpx solid #6366f1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.4);
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bar-labels text {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.action-card {
+  margin: 30rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-btn.secondary {
+  background: #f1f5f9;
+  box-shadow: none;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.btn-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.action-btn.secondary .btn-text {
+  color: #64748b;
+}
+/* 开发者选项 */
+.dev-card {
+  margin: 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.dev-toggle {
+  font-size: 22rpx;
+  color: #1E88E5;
+  font-weight: 400;
+}
+
+.dev-content {
+  margin-top: 20rpx;
+}
+
+.dev-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+}
+
+.dev-input {
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+}
+
+.dev-save-btn {
+  margin-top: 16rpx;
+  background: #1E88E5;
+  border-radius: 12rpx;
+  padding: 16rpx 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: 26rpx;
+}
+
+.dev-note {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: #d48806;
+  line-height: 1.5;
+}

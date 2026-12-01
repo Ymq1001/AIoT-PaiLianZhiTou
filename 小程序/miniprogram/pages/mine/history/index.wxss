@@ -1,0 +1,218 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 0 20rpx;
+}
+
+.page-header {
+  padding: 60rpx 20rpx 40rpx;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  margin: -20rpx -20rpx 30rpx;
+  padding-left: 40rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.filter-tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 12rpx;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #64748b;
+  border-radius: 50rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: #ffffff;
+}
+
+.history-list {
+  padding-bottom: 120rpx;
+}
+
+.history-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.trade-type {
+  display: flex;
+  align-items: center;
+}
+
+.trade-type.buy {
+  color: #10b981;
+}
+
+.trade-type.sell {
+  color: #ef4444;
+}
+
+.type-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-right: 12rpx;
+}
+
+.trade-type.buy .type-icon {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.trade-type.sell .type-icon {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.type-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.trade-time {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.card-body {
+  padding: 24rpx 28rpx;
+}
+
+.etf-info {
+  margin-bottom: 20rpx;
+}
+
+.etf-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.etf-code {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.trade-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16rpx 28rpx 24rpx;
+  background: #f8fafc;
+}
+
+.profit {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.profit.up {
+  color: #10b981;
+}
+
+.profit.down {
+  color: #ef4444;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: #f1f5f9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  padding: 20rpx 60rpx;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  border-radius: 50rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.empty-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

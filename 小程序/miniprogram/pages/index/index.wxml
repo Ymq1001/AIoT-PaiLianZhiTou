@@ -1,0 +1,88 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-overlay"></view>
+    <view class="header-content">
+      <view class="greeting">
+        <text class="greeting-text">您好，欢迎来到</text>
+        <text class="app-name">ETF智能投顾</text>
+      </view>
+      <view class="risk-badge" wx:if="{{riskLevel}}">
+        <text class="risk-icon">🎯</text>
+        <text class="risk-text">风险偏好：{{riskLevel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card card-hover">
+    <view class="section-header">
+      <text class="title">智能推荐</text>
+      <text class="more" bindtap="goToFilter">查看更多</text>
+    </view>
+    <scroll-view scroll-x class="etf-scroll">
+      <view class="etf-list">
+        <view class="etf-card" wx:for="{{recommendList}}" wx:key="code" bindtap="goToDetail" data-code="{{item.code}}">
+          <view class="etf-info">
+            <text class="etf-code">{{item.code}}</text>
+            <text class="etf-name">{{item.name}}</text>
+          </view>
+          <view class="etf-score">
+            <text class="score-label">综合评分</text>
+            <text class="score-value">{{item.score}}</text>
+          </view>
+          <view class="etf-tag">
+            <text class="tag tag-primary">{{item.type}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card card-hover">
+    <view class="section-header">
+      <text class="title">快速筛选</text>
+    </view>
+    <view class="filter-grid">
+        <view class="filter-item" bindtap="filterByType" data-type="宽基">
+          <view class="filter-icon wide">📊</view>
+          <text class="filter-text">宽基ETF</text>
+        </view>
+        <view class="filter-item" bindtap="filterByType" data-type="行业">
+          <view class="filter-icon industry">🏢</view>
+          <text class="filter-text">行业ETF</text>
+        </view>
+        <view class="filter-item" bindtap="goToSimulation">
+          <view class="filter-icon simulation">💰</view>
+          <text class="filter-text">模拟交易</text>
+        </view>
+        <view class="filter-item" bindtap="goToQA">
+          <view class="filter-icon qa">💬</view>
+          <text class="filter-text">AI问答</text>
+        </view>
+      </view>
+  </view>
+
+  <view class="card card-hover">
+    <view class="section-header">
+      <text class="title">财经资讯</text>
+      <text class="more" bindtap="goToNewsList">更多</text>
+    </view>
+    <view class="news-loading" wx:if="{{newsLoading && newsList.length === 0}}">
+      <text class="news-loading-text">资讯加载中…</text>
+    </view>
+    <view class="news-list">
+      <view class="news-item" wx:for="{{newsList}}" wx:key="id" bindtap="goToNewsDetail" data-id="{{item.id}}">
+        <view class="news-icon">📈</view>
+        <view class="news-content">
+          <text class="news-title">{{item.title}}</text>
+          <view class="news-meta">
+            <text class="news-time">{{item.time}}</text>
+            <text class="news-tag" data-tag="{{item.tag}}">{{item.tag}}</text>
+            <text class="news-source">{{item.source}}</text>
+          </view>
+        </view>
+        <view class="news-arrow">›</view>
+      </view>
+    </view>
+  </view>
+</view>

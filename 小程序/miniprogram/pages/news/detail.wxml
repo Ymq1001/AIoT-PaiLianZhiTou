@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-status-bar"></view>
+    <view class="navbar-content">
+      <view class="navbar-back" bindtap="goBack">
+        <text class="back-icon">←</text>
+      </view>
+      <text class="navbar-title">资讯详情</text>
+      <view class="navbar-actions">
+        <view class="nav-action" bindtap="toggleCollect">
+          <text class="action-icon">{{isCollected ? '❤️' : '🤍'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view scroll-y class="content-scroll">
+    <view class="news-detail" wx:if="{{news}}">
+      <!-- 标题 -->
+      <view class="news-header">
+        <view class="tag-row">
+          <text class="news-tag" data-tag="{{news.tag}}">{{news.tag}}</text>
+          <text class="news-source">{{news.source}}</text>
+        </view>
+        <text class="news-title">{{news.title}}</text>
+        <text class="news-time">{{news.time}}</text>
+      </view>
+
+      <!-- 摘要 -->
+      <view class="news-summary">
+        <view class="summary-header">
+          <text class="summary-icon">📌</text>
+          <text class="summary-label">内容摘要</text>
+        </view>
+        <text class="summary-content">{{news.summary}}</text>
+      </view>
+
+      <!-- 正文内容 -->
+      <view class="news-content">
+        <text class="content-text">{{news.content}}</text>
+      </view>
+
+      <!-- 复制原文链接按钮 -->
+      <view class="read-original" wx:if="{{isRealNews && realNewsUrl}}" bindtap="openInBrowser">
+        <view class="read-icon">🔗</view>
+        <text class="read-text">复制原文链接</text>
+      </view>
+
+      <!-- 底部安全区 -->
+      <view class="safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view>

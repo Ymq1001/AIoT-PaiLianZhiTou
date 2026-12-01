@@ -1,0 +1,132 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="header-bg"></view>
+    <view class="user-card">
+      <view class="avatar-section">
+        <view class="avatar">
+          <text class="avatar-text">{{userInfo.avatar}}</text>
+        </view>
+        <view class="level-badge">
+          <text class="level-icon">⭐</text>
+          <text class="level-text">{{userInfo.level}}</text>
+        </view>
+      </view>
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <text class="member-since">注册于 {{userInfo.registerDate}}</text>
+      
+      <view class="risk-badge" data-risk="{{userInfo.riskLevel}}">
+        <text class="risk-icon">🎯</text>
+        <text class="risk-text">{{userInfo.riskLevel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-card">
+    <view class="stats-title">投资概览</view>
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="goToSimulation">
+        <text class="stat-value">¥{{totalAssetsStr}}</text>
+        <text class="stat-label">总资产</text>
+        <view class="stat-arrow">→</view>
+      </view>
+      <view class="stat-item" bindtap="goToSimulation">
+        <text class="stat-value">{{profitRate}}%</text>
+        <text class="stat-label">累计收益率</text>
+        <view class="stat-arrow">→</view>
+      </view>
+      <view class="stat-item" bindtap="goToSimulation">
+        <text class="stat-value">{{tradeCount}}</text>
+        <text class="stat-label">交易次数</text>
+        <view class="stat-arrow">→</view>
+      </view>
+      <view class="stat-item" bindtap="goToSimulation">
+        <text class="stat-value">{{holdCount}}</text>
+        <text class="stat-label">持仓数量</text>
+        <view class="stat-arrow">→</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="card-title">个人档案</view>
+    <view class="info-list">
+      <view class="info-item">
+        <text class="info-label">📧 邮箱</text>
+        <text class="info-value">{{userInfo.email}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">📱 手机号</text>
+        <text class="info-value">{{userInfo.phone}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">🎯 投资目标</text>
+        <text class="info-value">{{userInfo.investmentGoal}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">⏰ 投资期限</text>
+        <text class="info-value">{{userInfo.investmentTerm}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">💰 可投资金</text>
+        <text class="info-value">{{userInfo.availableFunds}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">📚 投资经验</text>
+        <text class="info-value">{{userInfo.experience}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="risk-card">
+    <view class="card-title">风险偏好</view>
+    <view class="risk-info">
+      <view class="risk-description">
+        <text class="description-title">{{userInfo.riskLevel}}</text>
+        <text class="description-text">{{riskDescription}}</text>
+      </view>
+      <view class="risk-bar">
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{riskPosition}}%"></view>
+          <view class="risk-marker" style="left: {{riskPosition}}%"></view>
+        </view>
+        <view class="bar-labels">
+          <text>保守</text>
+          <text>稳健</text>
+          <text>积极</text>
+          <text>激进</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-card">
+    <view class="action-btn" bindtap="editProfile">
+      <text class="btn-icon">✏️</text>
+      <text class="btn-text">编辑资料</text>
+    </view>
+    <view class="action-btn secondary" bindtap="changePassword">
+      <text class="btn-icon">🔒</text>
+      <text class="btn-text">修改密码</text>
+    </view>
+  </view>
+
+  <view class="dev-card">
+    <view class="card-title" bindtap="toggleDevOptions">
+      <text>开发者选项</text>
+      <text class="dev-toggle">{{showDevOptions ? '收起' : '展开'}}</text>
+    </view>
+    <view class="dev-content" wx:if="{{showDevOptions}}">
+      <text class="dev-label">后端服务地址</text>
+      <input
+        class="dev-input"
+        placeholder="http://127.0.0.1:5000/api"
+        value="{{baseUrlInput}}"
+        bindinput="onBaseUrlInput"
+      />
+      <view class="dev-save-btn" bindtap="saveBaseUrl">
+        <text>保存</text>
+      </view>
+      <text class="dev-note">真机调试需使用 https 域名，并在小程序后台配置合法域名</text>
+    </view>
+  </view>
+</view>

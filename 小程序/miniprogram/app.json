@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/etf/detail",
+    "pages/etf/filter",
+    "pages/education/index",
+    "pages/education/detail",
+    "pages/mine/index",
+    "pages/mine/favorites/index",
+    "pages/mine/history/index",
+    "pages/mine/learning/index",
+    "pages/mine/profile/index",
+    "pages/mine/profile/edit/index",
+    "pages/mine/profile/change-pwd/index",
+    "pages/mine/feedback/index",
+    "pages/mine/risk/index",
+    "pages/mine/privacy/index",
+    "pages/mine/agreement/index",
+    "pages/simulation/index",
+    "pages/simulation/portfolio",
+    "pages/simulation/trade",
+    "pages/simulation/history",
+    "pages/qa/index",
+    "pages/news/detail",
+    "pages/news/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "ETF智能投顾",
+    "navigationBarBackgroundColor": "#1E88E5",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1E88E5",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/education/index",
+        "text": "投教",
+        "iconPath": "images/education.png",
+        "selectedIconPath": "images/education-active.png"
+      },
+      {
+        "pagePath": "pages/simulation/index",
+        "text": "模拟",
+        "iconPath": "images/simulation.png",
+        "selectedIconPath": "images/simulation-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "networkTimeout": {
+    "request": 10000
+  },
+  "debug": false
+}

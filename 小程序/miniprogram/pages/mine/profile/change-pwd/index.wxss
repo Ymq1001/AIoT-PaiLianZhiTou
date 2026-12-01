@@ -1,0 +1,125 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 30rpx;
+  padding-bottom: 180rpx;
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.form-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.form-desc {
+  font-size: 26rpx;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 180rpx;
+  display: flex;
+  align-items: center;
+}
+
+.label-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.label-text {
+  font-size: 28rpx;
+  color: #475569;
+  font-weight: 500;
+}
+
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1a1a2e;
+  text-align: right;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.input-icon {
+  font-size: 32rpx;
+  margin-left: 16rpx;
+  color: #94a3b8;
+}
+
+.tips {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  background: #f8fafc;
+  border-radius: 16rpx;
+}
+
+.tip-item {
+  display: block;
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 2;
+}
+
+.submit-btn {
+  position: fixed;
+  bottom: 40rpx;
+  left: 30rpx;
+  right: 30rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20rpx;
+  text-align: center;
+  box-shadow: 0 12rpx 32rpx rgba(99, 102, 241, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+/* 首次设置密码提示 */
+.first-set-hint {
+  padding: 16rpx 0;
+}
+
+.first-set-hint text {
+  font-size: 24rpx;
+  color: #d48806;
+}

@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-title">修改密码</view>
+    <view class="form-desc">请输入当前密码和新密码</view>
+    
+    <view class="form-item" wx:if="{{hasPassword}}">
+      <view class="form-label">
+        <text class="label-icon">🔑</text>
+        <text class="label-text">当前密码</text>
+      </view>
+      <view class="input-wrapper">
+        <input class="form-input" type="{{showOldPwd ? 'text' : 'password'}}" placeholder="请输入当前密码" value="{{formData.oldPassword}}" bindinput="onInput" data-field="oldPassword" />
+        <text class="input-icon" bindtap="toggleOldPwd">{{showOldPwd ? '👁️' : '🙈'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item" wx:else>
+      <view class="form-label">
+        <text class="label-icon">🔑</text>
+        <text class="label-text">设置密码</text>
+      </view>
+      <view class="first-set-hint">
+        <text>您还未设置过密码，本次将直接设置新密码</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-icon">🆕</text>
+        <text class="label-text">新密码</text>
+      </view>
+      <view class="input-wrapper">
+        <input class="form-input" type="{{showNewPwd ? 'text' : 'password'}}" placeholder="请输入新密码（6-20位）" value="{{formData.newPassword}}" bindinput="onInput" data-field="newPassword" />
+        <text class="input-icon" bindtap="toggleNewPwd">{{showNewPwd ? '👁️' : '🙈'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-icon">🔄</text>
+        <text class="label-text">确认密码</text>
+      </view>
+      <view class="input-wrapper">
+        <input class="form-input" type="{{showConfirmPwd ? 'text' : 'password'}}" placeholder="请再次输入新密码" value="{{formData.confirmPassword}}" bindinput="onInput" data-field="confirmPassword" />
+        <text class="input-icon" bindtap="toggleConfirmPwd">{{showConfirmPwd ? '👁️' : '🙈'}}</text>
+      </view>
+    </view>
+
+    <view class="tips">
+      <text class="tip-item">• 密码长度为6-20位</text>
+      <text class="tip-item">• 建议包含数字和字母</text>
+      <text class="tip-item">• 不要使用过于简单的密码</text>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitForm">
+    <text class="btn-text">确认修改</text>
+  </view>
+</view>

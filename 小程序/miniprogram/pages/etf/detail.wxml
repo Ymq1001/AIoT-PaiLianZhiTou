@@ -1,0 +1,251 @@
+<view class="container" style="padding-bottom: 200rpx;">
+  <view class="loading-overlay" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在获取实时数据...</text>
+  </view>
+
+  <view class="error-state" wx:if="{{!isLoading && !etfData && loadError}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{loadError}}</text>
+    <text class="error-hint">请返回上一页重新选择ETF</text>
+  </view>
+
+  <view class="header-card" wx:if="{{etfData}}">
+    <view class="header-pattern"></view>
+    <view class="etf-header">
+      <view class="etf-title">
+        <text class="code">{{etfData.etf_code}}</text>
+        <text class="name">{{etfData.etf_name}}</text>
+      </view>
+      <view class="header-tag">{{etfData.index_type}}</view>
+    </view>
+    
+    <view class="price-info">
+      <view class="current-price">¥{{etfData.current_price_str}}</view>
+      <view class="price-change {{etfData.change >= 0 ? 'up' : 'down'}}">
+        <text>{{etfData.change >= 0 ? '+' : ''}}{{etfData.change_str}}</text>
+        <text>{{etfData.change_rate >= 0 ? '+' : ''}}{{etfData.change_rate_str}}%</text>
+      </view>
+    </view>
+
+    <view class="realtime-data-section">
+      <view class="realtime-grid">
+        <view class="realtime-item">
+          <text class="realtime-label">开盘价</text>
+          <text class="realtime-value">{{etfData.open_str}}</text>
+        </view>
+        <view class="realtime-item">
+          <text class="realtime-label">最高价</text>
+          <text class="realtime-value">{{etfData.high_str}}</text>
+        </view>
+        <view class="realtime-item">
+          <text class="realtime-label">最低价</text>
+          <text class="realtime-value">{{etfData.low_str}}</text>
+        </view>
+        <view class="realtime-item">
+          <text class="realtime-label">昨收价</text>
+          <text class="realtime-value">{{etfData.previous_close_str}}</text>
+        </view>
+        <view class="realtime-item">
+          <text class="realtime-label">成交量</text>
+          <text class="realtime-value">{{etfData.volume_str}}</text>
+        </view>
+        <view class="realtime-item">
+          <text class="realtime-label">成交额</text>
+          <text class="realtime-value">{{etfData.amount_str}}</text>
+        </view>
+      </view>
+      <view class="data-source">
+        <text class="source-icon">📡</text>
+        <text class="source-text">数据来源：新浪财经</text>
+        <text class="update-time">{{etfData.quote_source === '实时' ? '实时更新' : (etfData.quote_source === '缓存' ? '缓存行情' : '演示数据')}}</text>
+      </view>
+    </view>
+
+    <view class="score-section">
+      <view class="main-score">
+        <text class="score-num">{{etfData.composite_score}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <text class="score-desc">综合评分</text>
+    </view>
+  </view>
+
+  <view class="card chart-section" wx:if="{{priceChartData}}">
+    <view class="section-title">
+      <text class="title">净值走势对比</text>
+      <view class="chart-tabs">
+        <view class="tab {{chartPeriod === 'week' ? 'active' : ''}}" bindtap="setChartPeriod" data-period="week">近一周</view>
+        <view class="tab {{chartPeriod === 'month' ? 'active' : ''}}" bindtap="setChartPeriod" data-period="month">近一月</view>
+        <view class="tab {{chartPeriod === 'year' ? 'active' : ''}}" bindtap="setChartPeriod" data-period="year">近一年</view>
+      </view>
+    </view>
+    <view class="chart-container">
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-dot" style="background: #6366f1;"></view>
+          <text class="legend-text">本ETF</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot" style="background: #9ca3af;"></view>
+          <text class="legend-text">基准指数</text>
+        </view>
+      </view>
+      <view class="gesture-status-bar">
+        <text class="gesture-status">手势控制：{{gestureEnabled ? '开启' : '关闭'}}</text>
+        <text class="gesture-status">远程接管：{{remoteControlEnabled ? '开启' : '关闭'}}</text>
+        <text class="gesture-status">缩放倍率：{{chartZoomLevel}}x</text>
+      </view>
+      <canvas type="2d" id="priceChart" class="price-canvas" bindready="drawPriceChart"></canvas>
+      <view class="chart-labels">
+        <text wx:for="{{priceChartData.labels}}" wx:key="*this" class="label">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card operation-log-section">
+    <view class="section-title">
+      <text class="title">操作日志</text>
+    </view>
+    <view wx:if="{{operationLogs.length > 0}}">
+      <view class="operation-log-item" wx:for="{{operationLogs}}" wx:key="_logKey">
+        <view class="operation-log-head">
+          <text class="operation-log-action">{{item.action_label || item.action}}</text>
+          <text class="operation-log-time">{{item.created_at}}</text>
+        </view>
+        <text class="operation-log-detail">{{item.detail}}</text>
+      </view>
+    </view>
+    <view class="operation-log-empty" wx:else>
+      <text>暂无操作日志，等待手势或远程接管指令。</text>
+    </view>
+  </view>
+
+  <view class="card radar-section" wx:if="{{radarData}}">
+    <view class="section-title">
+      <text class="title">综合能力雷达图</text>
+    </view>
+    <view class="radar-container">
+      <canvas type="2d" id="radarChart" class="radar-canvas" bindready="drawRadarChart"></canvas>
+    </view>
+  </view>
+
+  <view class="card factors-section" wx:if="{{factors}}">
+    <view class="section-title">
+      <text class="title">因子分析</text>
+    </view>
+    <view class="factors-grid">
+      <view class="factor-item">
+        <view class="factor-header">
+          <text class="factor-name">动量因子</text>
+          <text class="factor-value">{{factors.momentum_factor}}%</text>
+        </view>
+        <view class="factor-bar">
+          <view class="bar-fill" style="width: {{factors.momentum_factor}}%"></view>
+        </view>
+      </view>
+      <view class="factor-item">
+        <view class="factor-header">
+          <text class="factor-name">波动率因子</text>
+          <text class="factor-value">{{factors.volatility_factor}}%</text>
+        </view>
+        <view class="factor-bar">
+          <view class="bar-fill success" style="width: {{factors.volatility_factor}}%"></view>
+        </view>
+      </view>
+      <view class="factor-item">
+        <view class="factor-header">
+          <text class="factor-name">流动性因子</text>
+          <text class="factor-value">{{factors.liquidity_factor}}%</text>
+        </view>
+        <view class="factor-bar">
+          <view class="bar-fill" style="width: {{factors.liquidity_factor}}%"></view>
+        </view>
+      </view>
+      <view class="factor-item">
+        <view class="factor-header">
+          <text class="factor-name">跟踪误差</text>
+          <text class="factor-value">{{factors.tracking_error_factor}}%</text>
+        </view>
+        <view class="factor-bar">
+          <view class="bar-fill warning" style="width: {{factors.tracking_error_factor}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card table-section" wx:if="{{compareData}}">
+    <view class="section-title">
+      <text class="title">收益风险指标对比</text>
+    </view>
+    <view class="compare-table">
+      <view class="table-header">
+        <text class="th">指标</text>
+        <text class="th">本ETF</text>
+        <text class="th">同类平均</text>
+        <text class="th">评价</text>
+      </view>
+      <view class="table-body">
+        <view class="table-row" wx:for="{{compareData}}" wx:key="name">
+          <text class="td label">{{item.name}}</text>
+          <text class="td value">{{item.value}}</text>
+          <text class="td value">{{item.benchmark}}</text>
+          <view class="td rating">
+            <view class="stars">
+              <text wx:for="{{[1, 2, 3, 4, 5]}}" wx:for-item="star" wx:key="*this" class="star {{index < item.rating ? 'filled' : ''}}">★</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card info-section" wx:if="{{etfData}}">
+    <view class="section-title">
+      <text class="title">基本信息</text>
+    </view>
+    <view class="info-list">
+      <view class="info-item">
+        <text class="info-label">管理费率</text>
+        <text class="info-value">{{etfData.management_fee_str || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">托管费率</text>
+        <text class="info-value">{{etfData.custodian_fee_str || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">基金规模</text>
+        <text class="info-value">{{etfData.market_cap_str || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">成立日期</text>
+        <text class="info-value">{{etfData.establishment_date || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">跟踪指数</text>
+        <text class="info-value">{{etfData.tracking_index || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">基金公司</text>
+        <text class="info-value">{{etfData.fund_company || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">市盈率(PE)</text>
+        <text class="info-value">{{etfData.pe_ttm_str || '--'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">市净率(PB)</text>
+        <text class="info-value">{{etfData.pb_str || '--'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar" wx:if="{{etfData}}">
+    <view class="action-btn {{isFavorite ? 'favorited' : 'secondary'}}" bindtap="toggleFavorite">
+      <text>{{isFavorite ? '★ 已收藏' : '☆ 收藏'}}</text>
+    </view>
+    <view class="action-btn primary" bindtap="goToTrade">
+      <text>模拟买入</text>
+    </view>
+  </view>
+</view>
